@@ -74,7 +74,19 @@
     }
   }
 
-  // ====== Category emoji helper ======
+  // ====== Color helpers ======
+function adjustColor(hex, amount) {
+  // Darken or lighten a hex color
+  let r = parseInt(hex.slice(1,3), 16);
+  let g = parseInt(hex.slice(3,5), 16);
+  let b = parseInt(hex.slice(5,7), 16);
+  r = Math.max(0, Math.min(255, r + amount));
+  g = Math.max(0, Math.min(255, g + amount));
+  b = Math.max(0, Math.min(255, b + amount));
+  return '#' + [r,g,b].map(c => c.toString(16).padStart(2,'0')).join('');
+}
+
+// ====== Category emoji helper ======
   function getGameEmoji(category) {
     return CATEGORY_EMOJIS[category] || '🎮';
   }
@@ -164,8 +176,14 @@
   // Game Card
   function renderGameCard(game, bgColor) {
     const catInfo = getCategoryInfo(game.category);
+    const scenePreview = game.scene ? game.scene.substring(0, 20) + '...' : '';
+    const catColor = catInfo ? catInfo.color : '#FF7E67';
     return `<div class="game-card" onclick="APP.openGame('${game.id}')">
-      <div class="game-emoji" style="background: ${bgColor || '#F0ECEA'}">${getGameEmoji(game.category)}</div>
+      <div class="game-thumb" style="background: linear-gradient(135deg, ${catColor}, ${catColor}dd)">
+        <div class="thumb-emoji">${getGameEmoji(game.category)}</div>
+        <div class="thumb-dot"></div>
+        <div class="thumb-dot"></div>
+      </div>
       <div class="game-info">
         <div class="game-name">${game.name}</div>
         <div class="game-meta">
@@ -173,6 +191,7 @@
           <span>⏱ ${game.time}</span>
           ${catInfo ? `<span>${catInfo.icon}</span>` : ''}
         </div>
+        ${game.scene ? `<div class="game-preview">${scenePreview}</div>` : ''}
       </div>
       <div class="game-arrow">›</div>
     </div>`;
@@ -270,17 +289,20 @@
     // Body
     html += `<div class="detail-body">`;
 
-    // Hero
-    html += `<div class="detail-hero">
-      <div class="detail-emoji" style="background: ${getGameBgColor(game.category)}">${getGameEmoji(game.category)}</div>
-      <div class="detail-meta">
-        <div class="detail-name">${game.name}</div>
-        <div class="detail-tags">
-          <span class="tag tag-age">👶 ${ageLabel}</span>
-          <span class="tag tag-time">⏱ ${game.time}</span>
-          ${isDailyRecommended ? '<span class="tag tag-daily">📅 每日推荐</span>' : ''}
-          <span class="tag" style="background:${catInfo?.color}20;color:${catInfo?.color}">${catInfo?.icon} ${catInfo?.label}</span>
-        </div>
+    // Hero Image (v2.0 参考图片)
+    const catColor = catInfo ? catInfo.color : '#FF7E67';
+    html += `<div class="detail-hero-image" style="background: linear-gradient(135deg, ${catColor}, ${adjustColor(catColor, -30)})">
+      <div class="hi-dot"></div>
+      <div class="hi-dot"></div>
+      <div class="hi-dot"></div>
+      <div class="hi-dot"></div>
+      <div class="hi-emoji">${getGameEmoji(game.category)}</div>
+      <div class="hi-scene">${game.scene || game.description}</div>
+      <div class="hi-scene-sub">
+        <span class="hi-badge">👶 ${ageLabel}</span>
+        <span class="hi-badge">⏱ ${game.time}</span>
+        ${isDailyRecommended ? '<span class="hi-badge">📅 每日推荐</span>' : ''}
+        <span class="hi-badge">${catInfo?.icon} ${catInfo?.label}</span>
       </div>
     </div>`;
 

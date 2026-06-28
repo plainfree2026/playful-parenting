@@ -836,3 +836,119 @@ html, body {
     background: #1A1A2E;
   }
 }
+
+/* ===== v2.0 游戏参考图片卡片 ===== */
+
+/* Detail Hero Image */
+.detail-hero-image {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+}
+.detail-hero-image .hi-emoji {
+  font-size: 56px;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.15));
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.detail-hero-image .hi-scene {
+  font-size: 16px;
+  font-weight: 500;
+  color: white;
+  text-align: center;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.25);
+  max-width: 90%;
+}
+.detail-hero-image .hi-scene-sub {
+  font-size: 13px;
+  opacity: 0.85;
+  color: white;
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+.detail-hero-image .hi-scene-sub .hi-badge {
+  background: rgba(255,255,255,0.2);
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Decorative elements */
+.detail-hero-image .hi-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+}
+.detail-hero-image .hi-dot:nth-child(4) { width: 100px; height: 100px; top: -20px; right: -20px; }
+.detail-hero-image .hi-dot:nth-child(5) { width: 60px; height: 60px; bottom: 10px; left: -10px; }
+.detail-hero-image .hi-dot:nth-child(6) { width: 40px; height: 40px; top: 20px; left: 15%; }
+.detail-hero-image .hi-dot:nth-child(7) { width: 80px; height: 80px; bottom: 30px; right: 10%; }
+
+/* Card thumbnail style */
+.game-card .game-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.game-card .game-thumb .thumb-emoji {
+  position: relative;
+  z-index: 1;
+}
+.game-card .game-thumb .thumb-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+}
+.game-card .game-thumb .thumb-dot:nth-child(2) { width: 30px; height: 30px; top: -8px; right: -8px; }
+.game-card .game-thumb .thumb-dot:nth-child(3) { width: 20px; height: 20px; bottom: -5px; left: -5px; }
+
+/* Scene preview text on game card */
+.game-card .game-preview {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ===== 暗色模式 ===== */
+@media (prefers-color-scheme: dark) {
+  .game-card .game-thumb {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .detail-hero-image {
+    box-shadow: var(--shadow-md);
+  }
+}
