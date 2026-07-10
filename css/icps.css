@@ -1,0 +1,855 @@
+/* ============================================
+   ICPS 社会能力游戏 - 样式表
+   基于默娜·B·舒尔《如何培养孩子的社会能力》
+   ============================================ */
+
+/* ===== ICPS 主题变量 ===== */
+.icps-app {
+  --icps-primary: #6C5CE7;
+  --icps-primary-light: #EDE8FF;
+  --icps-primary-dark: #4A3DB8;
+  --icps-accent: #00B894;
+  --icps-accent-light: #E0F7F0;
+  --icps-warm: #FF9A76;
+  --icps-warm-light: #FFE8E2;
+  --icps-yellow: #FDCB6E;
+  --icps-yellow-light: #FEF3D1;
+  --icps-blue: #0984E3;
+  --icps-blue-light: #E1F0FF;
+  --icps-red: #FF6B6B;
+  --icps-red-light: #FFE8E2;
+  --icps-bg: #F8F7FF;
+  --icps-card: #FFFFFF;
+  --icps-text: #2D3436;
+  --icps-text-secondary: #636E72;
+  --icps-text-muted: #B2BEC3;
+  --icps-border: #EDE8FF;
+  --icps-shadow: 0 2px 8px rgba(108,92,231,0.1);
+  --icps-radius: 14px;
+  --icps-radius-sm: 10px;
+  --icps-transition: all 0.25s ease;
+}
+
+/* ===== 全局 ===== */
+.icps-app {
+  background: var(--icps-bg);
+  color: var(--icps-text);
+  min-height: 100vh;
+}
+.icps-app ::selection {
+  background: var(--icps-primary-light);
+}
+
+/* ===== Header ===== */
+.icps-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(248,247,255,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--icps-border);
+}
+.icps-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.icps-back-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--icps-primary-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+  color: var(--icps-primary);
+  transition: var(--icps-transition);
+}
+.icps-back-btn:active {
+  transform: scale(0.9);
+}
+.icps-header-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--icps-primary);
+  line-height: 1.3;
+}
+.icps-header-sub {
+  font-size: 11px;
+  color: var(--icps-text-muted);
+  font-weight: 400;
+}
+
+/* ===== 主要内容 ===== */
+.icps-content {
+  padding: 16px;
+  padding-bottom: 100px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.icps-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== 欢迎区 / Hero ===== */
+.icps-hero {
+  background: linear-gradient(135deg, var(--icps-primary), #8B7CF0);
+  border-radius: var(--icps-radius);
+  padding: 24px 20px;
+  margin-bottom: 20px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.icps-hero::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 120px;
+  height: 120px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+}
+.icps-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  right: 30px;
+  width: 80px;
+  height: 80px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 50%;
+}
+.icps-hero-icon {
+  font-size: 40px;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+}
+.icps-hero h1 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 1;
+}
+.icps-hero p {
+  font-size: 13px;
+  opacity: 0.9;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+.icps-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255,255,255,0.2);
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  margin-top: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 模块入口卡片 ===== */
+.icps-modules {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.icps-module-card {
+  background: var(--icps-card);
+  border-radius: var(--icps-radius);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  box-shadow: var(--icps-shadow);
+  border: 1px solid transparent;
+  transition: var(--icps-transition);
+}
+.icps-module-card:active {
+  transform: scale(0.98);
+  border-color: var(--icps-primary-light);
+}
+.icps-module-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.icps-module-info {
+  flex: 1;
+  min-width: 0;
+}
+.icps-module-info h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.icps-module-info p {
+  font-size: 12px;
+  color: var(--icps-text-secondary);
+  line-height: 1.4;
+}
+.icps-module-arrow {
+  font-size: 18px;
+  color: var(--icps-text-muted);
+  flex-shrink: 0;
+}
+
+/* ===== Section ===== */
+.icps-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--icps-text);
+}
+
+/* ===== ICPS 流程导引卡 ===== */
+.icps-flow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.icps-flow-step {
+  background: var(--icps-card);
+  border-radius: var(--icps-radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--icps-border);
+  transition: var(--icps-transition);
+}
+.icps-flow-step:hover {
+  border-color: var(--icps-primary);
+}
+.icps-flow-step .fs-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.icps-flow-step .fs-content {
+  flex: 1;
+  min-width: 0;
+}
+.icps-flow-step .fs-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.icps-flow-step .fs-desc {
+  font-size: 11px;
+  color: var(--icps-text-secondary);
+  margin-top: 1px;
+}
+.icps-flow-step .fs-question {
+  font-size: 12px;
+  color: var(--icps-primary);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* ===== 字词游戏 ===== */
+.icps-word-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.icps-word-card {
+  background: var(--icps-card);
+  border-radius: var(--icps-radius);
+  padding: 16px;
+  box-shadow: var(--icps-shadow);
+  cursor: pointer;
+  transition: var(--icps-transition);
+  border: 1px solid transparent;
+}
+.icps-word-card:active {
+  transform: scale(0.98);
+  border-color: var(--icps-primary-light);
+}
+.icps-word-card .wc-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.icps-word-card .wc-emoji {
+  font-size: 28px;
+}
+.icps-word-card .wc-label {
+  font-size: 16px;
+  font-weight: 600;
+}
+.icps-word-card .wc-words {
+  font-size: 14px;
+  color: var(--icps-primary);
+  font-weight: 500;
+}
+.icps-word-card .wc-desc {
+  font-size: 12px;
+  color: var(--icps-text-secondary);
+  margin-bottom: 8px;
+}
+.icps-word-card .wc-games {
+  display: none;
+  padding-top: 10px;
+  border-top: 1px solid var(--icps-border);
+}
+.icps-word-card .wc-games.open {
+  display: block;
+}
+.icps-word-card .wc-game-item {
+  padding: 10px 0;
+}
+.icps-word-card .wc-game-item + .wc-game-item {
+  border-top: 1px solid var(--icps-border);
+}
+.icps-word-card .wc-game-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--icps-accent);
+  margin-bottom: 2px;
+}
+.icps-word-card .wc-game-name::before {
+  content: '🎮 ';
+}
+.icps-word-card .wc-game-scene {
+  font-size: 11px;
+  color: var(--icps-text-muted);
+  margin-bottom: 4px;
+}
+.icps-word-card .wc-game-scene::before {
+  content: '📍 ';
+}
+.icps-word-card .wc-game-how {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+.icps-word-card .wc-game-tips {
+  font-size: 12px;
+  color: var(--icps-text-secondary);
+  background: var(--icps-yellow-light);
+  padding: 6px 10px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+.icps-word-card .wc-game-tips::before {
+  content: '💡 ';
+  font-weight: 500;
+}
+.icps-word-card .wc-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--icps-primary);
+  font-weight: 500;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  margin-top: 4px;
+}
+
+/* ===== 情绪卡 ===== */
+.icps-emotions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.icps-emotion-card {
+  background: var(--icps-card);
+  border-radius: var(--icps-radius-sm);
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--icps-shadow);
+  transition: var(--icps-transition);
+  border: 2px solid transparent;
+}
+.icps-emotion-card:active {
+  transform: scale(0.95);
+}
+.icps-emotion-card.selected {
+  border-color: var(--icps-primary);
+}
+.icps-emotion-card .ec-icon {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 4px;
+}
+.icps-emotion-card .ec-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ===== 情景卡片 ===== */
+.icps-scenarios {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.icps-scenario-card {
+  background: var(--icps-card);
+  border-radius: var(--icps-radius);
+  padding: 16px;
+  box-shadow: var(--icps-shadow);
+  cursor: pointer;
+  transition: var(--icps-transition);
+  border: 1px solid transparent;
+}
+.icps-scenario-card:active {
+  transform: scale(0.98);
+  border-color: var(--icps-primary-light);
+}
+.icps-scenario-card .sc-age {
+  display: inline-block;
+  font-size: 11px;
+  background: var(--icps-primary-light);
+  color: var(--icps-primary);
+  padding: 1px 8px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.icps-scenario-card .sc-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.icps-scenario-card .sc-scene {
+  font-size: 13px;
+  color: var(--icps-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.icps-scenario-card .sc-character {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--icps-text-muted);
+  margin-bottom: 8px;
+}
+.icps-scenario-card .sc-character::before {
+  content: '👤 ';
+}
+
+/* ===== 情景详情 / 对话模式 ===== */
+.icps-scenario-detail {
+  animation: fadeSlideIn 0.3s ease;
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.icps-scenario-detail .sd-header {
+  margin-bottom: 16px;
+}
+.icps-scenario-detail .sd-age {
+  font-size: 12px;
+  color: var(--icps-text-muted);
+  margin-bottom: 2px;
+}
+.icps-scenario-detail .sd-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.icps-scenario-detail .sd-scene-box {
+  background: var(--icps-yellow-light);
+  border-radius: var(--icps-radius-sm);
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  border-left: 3px solid var(--icps-yellow);
+}
+
+/* ===== 对话步骤 ===== */
+.icps-dialogue {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.icps-dialogue-step {
+  background: var(--icps-card);
+  border-radius: var(--icps-radius-sm);
+  padding: 14px;
+  border: 1px solid var(--icps-border);
+}
+.icps-dialogue-step .ds-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.icps-dialogue-step .ds-icon {
+  font-size: 18px;
+}
+.icps-dialogue-step .ds-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.icps-dialogue-step .ds-question {
+  font-size: 13px;
+  color: var(--icps-primary);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.icps-dialogue-step .ds-purpose {
+  font-size: 11px;
+  color: var(--icps-text-muted);
+}
+.icps-dialogue-step .ds-alternatives {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--icps-border);
+}
+.icps-dialogue-step .ds-alt-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--icps-text-secondary);
+  margin-bottom: 6px;
+}
+.icps-dialogue-step .ds-alt-item {
+  font-size: 13px;
+  padding: 4px 0 4px 20px;
+  position: relative;
+  line-height: 1.5;
+  color: var(--icps-text-secondary);
+}
+.icps-dialogue-step .ds-alt-item::before {
+  content: '•';
+  position: absolute;
+  left: 6px;
+  color: var(--icps-primary);
+}
+
+/* ===== 父母锦囊 ===== */
+.icps-guide-section {
+  background: var(--icps-card);
+  border-radius: var(--icps-radius);
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: var(--icps-shadow);
+}
+.icps-guide-section .gs-intro {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--icps-text-secondary);
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: var(--icps-primary-light);
+  border-radius: 8px;
+}
+.icps-guide-section .gs-intro strong {
+  color: var(--icps-primary);
+}
+.icps-guide-points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.icps-guide-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  background: var(--icps-bg);
+  border-radius: 8px;
+}
+.icps-guide-point .gp-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.icps-guide-point .gp-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.icps-guide-point .gp-content {
+  font-size: 12px;
+  color: var(--icps-text-secondary);
+  line-height: 1.5;
+}
+
+/* ===== 金句 ===== */
+.icps-quote {
+  background: linear-gradient(135deg, var(--icps-primary-light), var(--icps-accent-light));
+  border-radius: var(--icps-radius);
+  padding: 18px;
+  margin-bottom: 20px;
+  text-align: center;
+  position: relative;
+}
+.icps-quote::before {
+  content: '"';
+  font-size: 48px;
+  position: absolute;
+  top: 4px;
+  left: 14px;
+  color: var(--icps-primary);
+  opacity: 0.2;
+  font-family: Georgia, serif;
+}
+.icps-quote .quote-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--icps-text);
+  position: relative;
+  z-index: 1;
+}
+.icps-quote .quote-author {
+  font-size: 11px;
+  color: var(--icps-text-muted);
+  margin-top: 6px;
+}
+
+/* ===== 卡片区域标题 ===== */
+.icps-subsection-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--icps-text);
+}
+
+/* ===== 年龄筛选 ===== */
+.icps-age-filter {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+.icps-age-filter::-webkit-scrollbar {
+  display: none;
+}
+.icps-age-chip {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  background: var(--icps-card);
+  border: 1px solid var(--icps-border);
+  cursor: pointer;
+  transition: var(--icps-transition);
+  font-weight: 500;
+  color: var(--icps-text-secondary);
+}
+.icps-age-chip.active {
+  background: var(--icps-primary);
+  color: white;
+  border-color: var(--icps-primary);
+}
+.icps-age-chip:active {
+  transform: scale(0.95);
+}
+
+/* ===== 空状态 ===== */
+.icps-empty {
+  text-align: center;
+  padding: 40px 20px;
+}
+.icps-empty .empty-icon {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+.icps-empty .empty-text {
+  font-size: 14px;
+  color: var(--icps-text-secondary);
+}
+
+/* ===== Step progress indicator ===== */
+.icps-progress {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.icps-progress .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--icps-border);
+  transition: var(--icps-transition);
+}
+.icps-progress .dot.active {
+  background: var(--icps-primary);
+  width: 20px;
+  border-radius: 4px;
+}
+.icps-progress .dot.done {
+  background: var(--icps-accent);
+}
+
+/* ===== Navigation Buttons ===== */
+.icps-btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.icps-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: var(--icps-radius-sm);
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--icps-transition);
+  text-align: center;
+}
+.icps-btn:active {
+  transform: scale(0.97);
+}
+.icps-btn-primary {
+  background: var(--icps-primary);
+  color: white;
+}
+.icps-btn-primary:hover {
+  background: var(--icps-primary-dark);
+}
+.icps-btn-secondary {
+  background: var(--icps-primary-light);
+  color: var(--icps-primary);
+}
+.icps-btn-outline {
+  background: transparent;
+  color: var(--icps-text-secondary);
+  border: 1px solid var(--icps-border);
+}
+
+/* ===== 对话气泡 ===== */
+.icps-bubble {
+  background: var(--icps-card);
+  border-radius: var(--icps-radius-sm);
+  padding: 14px;
+  margin-bottom: 10px;
+  position: relative;
+  box-shadow: var(--icps-shadow);
+}
+.icps-bubble::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 16px;
+  width: 12px;
+  height: 12px;
+  background: var(--icps-card);
+  transform: rotate(45deg);
+  box-shadow: -2px -2px 4px rgba(0,0,0,0.03);
+}
+.icps-bubble.teacher {
+  background: var(--icps-primary-light);
+  border-left: 3px solid var(--icps-primary);
+}
+.icps-bubble.teacher::before {
+  background: var(--icps-primary-light);
+}
+.icps-bubble .bubble-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--icps-primary);
+  margin-bottom: 4px;
+}
+.icps-bubble .bubble-text {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ===== 动画 ===== */
+@keyframes icpsFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.icps-animate-in {
+  animation: icpsFadeIn 0.35s ease forwards;
+}
+
+/* ===== 底部固定按钮 ===== */
+.icps-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--icps-card);
+  border-top: 1px solid var(--icps-border);
+  padding: 12px 16px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  max-width: 480px;
+  margin: 0 auto;
+  z-index: 90;
+}
+
+/* ===== 响应式 ===== */
+@media (min-width: 480px) {
+  .icps-content {
+    padding: 20px;
+  }
+  .icps-emotions {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ===== Dark Mode ===== */
+@media (prefers-color-scheme: dark) {
+  .icps-app {
+    --icps-bg: #1A1A2E;
+    --icps-card: #242438;
+    --icps-text: #ECE8E1;
+    --icps-text-secondary: #A09C98;
+    --icps-text-muted: #6B6865;
+    --icps-border: #2E2E42;
+    --icps-primary-light: #2E2850;
+    --icps-accent-light: #1A3830;
+    --icps-warm-light: #3D2828;
+    --icps-yellow-light: #3D3520;
+    --icps-shado: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .icps-header {
+    background: rgba(26,26,46,0.92);
+  }
+  .icps-hero {
+    background: linear-gradient(135deg, #5A4BD1, #7B6CE0);
+  }
+  .icps-scenario-detail .sd-scene-box {
+    background: #3D3520;
+  }
+  .icps-guide-point {
+    background: #1A1A2E;
+  }
+  .icps-word-card .wc-game-tips {
+    background: #3D3520;
+  }
+}

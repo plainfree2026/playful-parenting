@@ -147,6 +147,17 @@ function adjustColor(hex, amount) {
     });
     html += `</div>`;
 
+    // ICPS Entry
+    html += `
+      <div class="icps-home-entry" onclick="location.href='icps.html'">
+        <div class="icps-entry-icon">🧠</div>
+        <div class="icps-entry-info">
+          <div class="icps-entry-title">社会能力小游戏</div>
+          <div class="icps-entry-desc">基于《如何培养孩子的社会能力》· ICPS 方法</div>
+        </div>
+        <div class="icps-entry-arrow">→</div>
+      </div>`;
+
     // Featured Games
     let filteredGames = state.selectedAge === 'all'
       ? getAllGames()
